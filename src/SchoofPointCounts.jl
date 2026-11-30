@@ -71,7 +71,7 @@ function schoof(A::FinFieldElem, B::FinFieldElem)::Integer
     S, _ = auxiliaryprimes(p, q)
     g = gcd(powermod(X, q, f) - X, f)
     congruences = Tuple{Int, Int}[(2, isone(g) ? 1 : 0)]
-    hasse_bound = 2 * ceil(Int, sqrt(Float64(q)))
+    hasse_bound = 2 * ceil(BigInt, sqrt(BigFloat(q)))
 
     for ℓ in S
         ψ = divisionpolynomial(ℓ, A, B, R)
